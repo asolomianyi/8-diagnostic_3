@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Test: Module 3 — 8 клас</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: friendly, energetic, clear — a school test for 13-year-olds
+   IDEA: a sticker-and-spray-paint workbook page, like the Full Blast cover
+   PICTURE: the test itself; stamps track progress
+   COLOUR and TYPE: off-white paper, ink, electric blue + marker yellow; Unbounded + Rubik
+   LAYOUT: one calm column, sticky progress bar */
+:root{
+  --bg:#F3F1EC; --grid:rgba(36,72,240,.06); --surface:#FFFFFF; --surface-2:#F7F5F1;
+  --ink:#17151C; --muted:#625E6B; --line:#E2DED6;
+  --accent:#2448F0; --accent-ink:#FFFFFF; --accent-soft:#E4E9FE;
+  --sun:#FFD23F; --sun-ink:#2E2400; --coral:#E2483D;
+  --good:#16935F; --good-soft:#E3F6EC; --bad:#D63A50; --bad-soft:#FDE8EB;
+  --shadow:0 1px 2px rgba(23,21,28,.06),0 8px 24px rgba(23,21,28,.07);
+  --f-display:"Unbounded","Segoe UI",system-ui,sans-serif;
+  --f-body:"Rubik","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141319; --grid:rgba(120,145,255,.07); --surface:#1E1D25; --surface-2:#26252E;
+  --ink:#F1EFF5; --muted:#ABA7B6; --line:#36343F;
+  --accent:#7D95FF; --accent-ink:#0F0E14; --accent-soft:#252C52; --coral:#FF7A6E;
+  --good:#3CCB8F; --good-soft:#163527; --bad:#FF6B7D; --bad-soft:#3A1C24;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141319; --grid:rgba(120,145,255,.07); --surface:#1E1D25; --surface-2:#26252E;
+  --ink:#F1EFF5; --muted:#ABA7B6; --line:#36343F;
+  --accent:#7D95FF; --accent-ink:#0F0E14; --accent-soft:#252C52; --coral:#FF7A6E;
+  --good:#3CCB8F; --good-soft:#163527; --bad:#FF6B7D; --bad-soft:#3A1C24;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;overflow-x:clip;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input{-webkit-user-select:text;user-select:text}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.brand{display:flex;flex-direction:column;gap:2px}
+.brand b{font-family:var(--f-display);font-size:16px}
+.brand span{font-size:13px;color:var(--muted)}
+.stamps{display:flex;gap:10px}
+.stamp{width:52px;height:52px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;color:var(--muted);background:var(--surface);position:relative;transition:transform .3s}
+.stamp svg{width:21px;height:21px}
+.stamp small{position:absolute;bottom:-17px;font-size:10px;white-space:nowrap;color:var(--muted)}
+.stamp.cur{border:2px solid var(--accent);color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.stamp.done{border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);transform:rotate(-8deg)}
+@media (max-width:520px){.stamps{gap:6px}.stamp{width:44px;height:44px}.stamp svg{width:18px;height:18px}.stamp small{font-size:9px}}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.hero{padding:28px 24px 24px;position:relative;overflow:hidden}
+.tag{display:inline-block;font-weight:700;font-size:14px;color:var(--sun-ink);background:var(--sun);padding:3px 12px;border-radius:8px;transform:rotate(-2deg);margin-bottom:12px}
+.hero h1{font-size:clamp(32px,7vw,52px);font-weight:800;letter-spacing:-.02em}
+.hl{background:linear-gradient(transparent 58%,var(--sun) 58%,var(--sun) 90%,transparent 90%);padding:0 4px}
+.hero p.lead{color:var(--muted);max-width:62ch;margin:14px 0 0;font-size:17px}
+.stickers{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.sticker{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.sticker:nth-child(3n+1){transform:rotate(-2deg)}.sticker:nth-child(3n+2){transform:rotate(1.5deg)}
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}}
+.rules{padding:22px}
+.rules h2,.reg h2{font-size:18px;margin-bottom:12px}
+.rules ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.rules li{display:grid;grid-template-columns:26px 1fr;gap:8px;font-size:15px}
+.rules li i{font-style:normal;width:24px;height:24px;border-radius:7px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.plan div{background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.plan b{display:block;color:var(--ink);font-size:14px}
+.reg{padding:22px;display:flex;flex-direction:column;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:13px;font-weight:600;color:var(--muted)}
+.field input{font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.field input:focus{border-color:var(--accent);outline:none;background:var(--surface)}
+.err{color:var(--bad);font-size:14px;min-height:1.2em;margin:0}
+.btn{border:none;border-radius:12px;padding:13px 20px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,opacity .15s;min-height:44px}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover:not(:disabled){transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.sun{background:var(--sun);color:var(--sun-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:13px;color:var(--muted);margin:0}
+
+.thead{padding:22px 24px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--accent)}
+.thead h2{font-size:clamp(22px,4.5vw,30px);font-weight:800}
+.thead p{margin:0;color:var(--muted)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.part{margin:22px 0 12px;display:flex;gap:12px;align-items:flex-start}
+.part b{flex:none;font-family:var(--f-display);width:36px;height:36px;border-radius:10px;background:var(--sun);color:var(--sun-ink);display:grid;place-items:center;font-size:16px;transform:rotate(-4deg)}
+.part p{margin:5px 0 0;font-weight:600}
+
+.qs{display:flex;flex-direction:column;gap:12px}
+.q{padding:16px 18px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;transition:border-color .2s}
+.q.answered{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.qn{width:34px;height:34px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:14px;color:var(--muted)}
+.q.answered .qn{background:var(--accent);color:var(--accent-ink)}
+.qt{margin:4px 0 12px;font-size:16.5px;line-height:1.9}
+.qt.only{margin-bottom:0}
+.blank{display:inline-block;min-width:3.2em;border-bottom:2px dashed var(--accent);margin:0 2px;transform:translateY(-3px)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:560px){.opts{grid-template-columns:1fr}.q{grid-template-columns:1fr}.qn{width:30px;height:30px}}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-size:15px;min-height:44px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.opt .l{flex:none;width:26px;height:26px;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .l{background:var(--accent);color:var(--accent-ink);animation:pop .25s ease}
+@keyframes pop{50%{transform:scale(1.18)}}
+
+/* inline two-word choice */
+.slot{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:11px;background:var(--surface-2);border:1.5px dashed var(--accent);vertical-align:middle;margin:2px 1px}
+.slot.set{border-style:solid}
+.slot button{border:none;background:transparent;border-radius:8px;padding:4px 11px;font-weight:600;font-size:15px;min-height:34px}
+.slot button.sel{background:var(--accent);color:var(--accent-ink)}
+.slot i{font-style:normal;color:var(--muted);font-size:13px}
+
+/* typed answers */
+.tin{font:inherit;font-size:16px;width:12.5em;max-width:100%;padding:5px 9px;border-radius:9px;border:1.5px dashed var(--accent);background:var(--surface-2);color:var(--ink);vertical-align:middle;margin:2px 2px}
+.tin.short{width:6.5em}
+.tin:focus{outline:none;border-style:solid;background:var(--surface)}
+.tin.filled{border-style:solid;background:var(--accent-soft)}
+.hint{font-size:13.5px;color:var(--muted);margin:-4px 0 12px 48px}
+@media (max-width:560px){.hint{margin-left:0}}
+
+/* word bank */
+.bank{padding:16px 18px;margin-bottom:14px}
+.bank h3{font-size:14px;margin-bottom:10px}
+.bank ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.bank li{font-size:15px;padding:5px 11px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);transition:opacity .2s}
+.bank li b{color:var(--accent);margin-right:5px}
+.bank li.used{opacity:.4;text-decoration:line-through}
+.pick{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pick span{font-size:13px;font-weight:600;color:var(--muted)}
+select.sl{font:inherit;font-size:16px;min-width:190px;max-width:100%;padding:8px 10px;border-radius:10px;border:1.5px dashed var(--accent);background:var(--surface-2);color:var(--ink);min-height:40px}
+select.sl.set{border-style:solid;background:var(--accent-soft)}
+.mrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:17px;font-weight:600}
+.mrow .plus{color:var(--muted);font-weight:400}
+
+/* dialogue */
+.dlg{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.ln{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:baseline}
+.ln b{font-family:var(--f-display);font-size:13px;color:var(--accent)}
+.ln p{margin:0;line-height:2}
+.ln select.sl{min-width:0;width:auto;max-width:100%;font-size:15px;padding:5px 8px}
+.gn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--sun);color:var(--sun-ink);font-weight:700;font-size:13px;margin-right:4px}
+@media (max-width:560px){.ln{grid-template-columns:1fr;gap:0}}
+
+/* reading */
+.mail{margin-bottom:16px;overflow:hidden}
+.mail .tb{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.mail .tb i{width:11px;height:11px;border-radius:50%;background:var(--line);display:inline-block}
+.mail .tb i:first-child{background:var(--coral)}
+.mail .tb span{margin-left:6px}
+.mail .body{padding:18px 22px}
+.mail .body p{margin:0 0 12px;max-width:70ch;line-height:1.7}
+
+.bar{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin-top:18px;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);z-index:6}
+.prog{flex:1;min-width:160px;display:flex;flex-direction:column;gap:6px}
+.prog span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.track{height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.track i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .3s}
+.bar .btns{display:flex;gap:8px;margin-left:auto}
+
+.res-hero{padding:26px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+@media (max-width:560px){.res-hero{grid-template-columns:1fr;text-align:center}.res-hero .disc{order:-1;margin:8px 0}}
+.res-hero h2{font-size:clamp(22px,5vw,32px);font-weight:800}
+.res-hero p{margin:8px 0 0;color:var(--muted)}
+.disc{width:clamp(200px,42vw,280px);height:clamp(200px,42vw,280px);border-radius:50%;background:var(--sun);color:var(--sun-ink);display:grid;place-items:center;text-align:center;transform:rotate(-6deg);box-shadow:inset 0 0 0 8px rgba(46,36,0,.12);justify-self:center}
+.disc b{display:block;font-family:var(--f-display);font-size:clamp(110px,24vw,160px);line-height:.9;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.disc span{font-size:clamp(16px,3vw,20px);font-weight:700}
+.formula{font-size:14px;color:var(--muted);margin-top:10px;font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{padding:14px;display:flex;flex-direction:column;gap:4px}
+.tile small{font-size:12px;font-weight:700;color:var(--muted)}
+.tile b{font-family:var(--f-display);font-size:26px;font-variant-numeric:tabular-nums}
+.tile b em{font-style:normal;font-size:14px;color:var(--muted)}
+.tile span{font-size:13px;color:var(--muted)}
+.save{padding:18px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:2px dashed var(--accent);background:var(--accent-soft);box-shadow:none}
+.save div{flex:1;min-width:220px}
+.save p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.save h3{font-size:17px}
+.ans{margin-top:18px;padding:18px 20px}
+.ans h3{font-size:17px;margin-bottom:6px}
+.ans h4{font-family:var(--f-display);font-size:14px;margin:18px 0 8px;color:var(--accent)}
+.row{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:13.5px;padding:8px 0;border-top:1px solid var(--line)}
+.row .mk{font-weight:800}
+.row.ok .mk{color:var(--good)}.row.no .mk{color:var(--bad)}
+.row p{margin:0}
+.row .a{display:block;margin-top:2px;color:var(--muted)}
+.row .a b.g{color:var(--good)}.row .a b.r{color:var(--bad)}
+.banner{padding:12px 16px;border-radius:12px;background:var(--sun);color:var(--sun-ink);font-weight:600;font-size:14px;margin-bottom:14px}
+
+.modal{position:fixed;inset:0;background:rgba(15,14,20,.5);display:grid;place-items:center;padding:16px;z-index:50}
+.modal .card{max-width:420px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.modal h3{font-size:20px}
+.modal p{margin:0;color:var(--muted)}
+.modal .btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:60;max-width:calc(100% - 32px)}
+.spin{width:16px;height:16px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#report{position:fixed;left:-12000px;top:0}
+.pg{width:794px;height:1123px;background:#fff;color:#17151C;font-family:var(--f-body);padding:52px 56px 40px;display:flex;flex-direction:column}
+.pg .pc{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.pg .pf{font-size:11px;color:#7A7684;display:flex;justify-content:space-between;border-top:1px solid #E2DED6;padding-top:8px}
+.r-big{display:flex;align-items:center;gap:28px;background:#FFD23F;color:#2E2400;border-radius:22px;padding:18px 30px;margin-bottom:16px}
+.r-big .num{font-family:var(--f-display);font-weight:800;font-size:230px;line-height:.85;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.r-big .of{font-family:var(--f-display);font-weight:700;font-size:56px;line-height:1;opacity:.75;align-self:flex-end;margin:0 0 22px -18px}
+.r-big .who{margin-left:auto;text-align:right;max-width:290px}
+.r-big .who b{display:block;font-family:var(--f-display);font-size:30px;line-height:1.1}
+.r-big .who span{display:block;font-size:15px;font-weight:600;margin-top:8px}
+.r-h{padding-bottom:12px;border-bottom:3px solid #2448F0;margin-bottom:14px}
+.r-h h1{font-family:var(--f-display);font-size:20px;color:#17151C}
+.r-h p{margin:4px 0 0;font-size:13px;color:#625E6B}
+.r-t{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}
+.r-t td,.r-t th{border:1px solid #E2DED6;padding:6px 8px;text-align:left}
+.r-t th{background:#F5F3EF}
+.r-sec{font-family:var(--f-display);font-size:14px;font-weight:700;color:#2448F0;margin:12px 0 4px}
+.r-row{display:grid;grid-template-columns:20px 1fr;gap:6px;font-size:12px;line-height:1.4;padding:5px 0;border-top:1px solid #EEEBE5}
+.r-row .mk{font-weight:800}
+.r-row.ok .mk{color:#16935F}.r-row.no .mk{color:#D63A50}
+.r-row p{margin:0}
+.r-row .a{display:block;color:#625E6B}
+.r-row .a b.g{color:#16935F}.r-row .a b.r{color:#D63A50}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header class="topbar">
+    <div class="brand"><b>Test: Module 3</b><span>Full Blast Plus 8 · Діагностувальна робота</span></div>
+    <div class="stamps" id="stamps" aria-label="Прогрес"></div>
+  </header>
+  <main id="main"></main>
+</div>
+<div id="report" aria-hidden="true"></div>
+<div id="layer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+"use strict";
+
+const TEST_NAME = "Test: Module 3";
+const LS = "fb8m3:";
+
+/* ================= CONTENT =================
+   kinds: bank (select from a list, each once) · pick (inline choice of 2 words, {0} {1} = slots)
+          dialog (dialogue with gaps [1]..[5]) · type (typed answers, {0} {1} = inputs, groups = scoring units)
+          mc (A–D options)
+   w = points per scoring unit (as in the textbook test) */
+const TASKS = [
+ {n:1, short:"Vocabulary", icon:"aa", title:"Vocabulary", parts:[
+   {kind:"bank", label:"A", w:1, letters:true, match:true, bankTitle:"Words a–g",
+    instr:"Match the words (1–7) with the words (a–g) to make phrases. Use each letter only once.",
+    bank:[`common`,`instrument`,`lunch`,`arts`,`a language`,`plans`,`boots`],
+    items:[{q:`martial`},{q:`learn`},{q:`make`},{q:`have sth in`},{q:`musical`},{q:`football`},{q:`packed`}]},
+   {kind:"pick", label:"B", w:1, instr:"Choose the correct word to complete each sentence.",
+    items:[
+     {q:`Who's that woman who's {0} a goal?`, s:[[`training`,`scoring`]]},
+     {q:`I think the authorities should do something to {0} the forest near our town.`, s:[[`produce`,`protect`]]},
+     {q:`Have you {0} a dance lesson yet?`, s:[[`had`,`played`]]},
+     {q:`I think we can {0} it to the final.`, s:[[`pass`,`make`]]},
+     {q:`Are there any rooms {0} at the hotel?`, s:[[`available`,`responsible`]]},
+     {q:`Sheila came and picked me {0} after the water polo match.`, s:[[`on`,`up`]]},
+     {q:`I'd like to {0} a tennis court for Friday afternoon, please.`, s:[[`book`,`beat`]]},
+     {q:`Does the price {0} a trip to the robot exhibition?`, s:[[`express`,`include`]]}
+    ]},
+   {kind:"bank", label:"C", w:1, bankTitle:"Words in the box",
+    instr:"Complete the sentences with the words in the box. Use each word only once.",
+    bank:[`throw`,`swimwear`,`performance`,`ground`,`opportunity`,`welcome (v.)`,`ordinary`],
+    items:[
+     {q:`Quick! ___ the ball to another player.`},
+     {q:`Going to Brazil was a good ___ for me to learn some Portuguese.`},
+     {q:`How often do you watch a live ___?`},
+     {q:`The summer camp offers activities which are out of the ___.`},
+     {q:`Can you wash your ___ in the washing machine?`},
+     {q:`Isabel's plane left the ___ at exactly 10.30 a.m.`},
+     {q:`Come in! I'm so glad to ___ you into my home.`}
+    ]}
+ ]},
+ {n:2, short:"Dialogue", icon:"talk", title:"Communication", parts:[
+   {kind:"dialog", label:"", w:2, letters:true, bankTitle:"Phrases a–e",
+    instr:"Complete the dialogue with the phrases a–e. Use each phrase only once.",
+    bank:[`It's keeping me busy.`,`Go ahead!`,`And it's open all year round.`,`As you can see, I've got to go.`,`Count me in!`],
+    lines:[
+     [`Mary`,`Hi, Laura. How's your scientific research going?`],
+     [`Laura`,`Oh, you know. [1] Are we still going on holiday together?`],
+     [`Mary`,`Yes! [2] Actually, I wanted to show you this hotel I've found online.`],
+     [`Laura`,`It looks great. [3] Shall I book it for us? It's quite cheap for a week.`],
+     [`Mary`,`If you don't mind using your credit card… [4]`],
+     [`Laura`,`All right. I'll do it tonight.`],
+     [`Mary`,`We also have to book our flights. I'll have a look and I'll call you later. Oh, the bus is here! [5]`],
+     [`Laura`,`Bye!`]
+    ],
+    items:[{},{},{},{},{}]}
+ ]},
+ {n:3, short:"Grammar", icon:"clock", title:"Grammar", parts:[
+   {kind:"type", label:"A", w:1,
+    instr:"Complete the sentences with the Present Perfect Simple or the Present Perfect Progressive of the verbs in brackets.",
+    hint:"Type your answer. Short forms (I've, hasn't) and full forms (I have, has not) are both correct.",
+    items:[
+     {q:`I {0} (attend) Chinese classes for a month, but I {1} only {2} (learn) about ten words so far.`, groups:[[0],[1,2]], sz:[0,1,1]},
+     {q:`Melinda {0} just {1} (buy) a new racket.`, groups:[[0,1]], sz:[1,1]},
+     {q:`Harry {0} (take) care of the baby all morning and now he's tired.`, groups:[[0]], sz:[0]},
+     {q:`I {0} (never / visit) Ancona. What's it like?`, groups:[[0]], sz:[0]},
+     {q:`Eddie {0} (do) a cookery course since the end of October, but he {1} (not write) his own recipes yet.`, groups:[[0],[1]], sz:[0,0]}
+    ]},
+   {kind:"pick", label:"B", w:0.5, instr:"Choose the correct words.",
+    items:[
+     {q:`Julian has {0} missed training {1} weekdays before.`, s:[[`ever`,`never`],[`in`,`on`]]},
+     {q:`Sally has been playing computer games {0} this morning. She started {1} nine o'clock.`, s:[[`since`,`for`],[`at`,`in`]]},
+     {q:`I met Donald {0} a trip to the UK five years {1}.`, s:[[`during`,`by`],[`ago`,`before`]]},
+     {q:`Kyle hasn't seen his cousin {0} so long! They're meeting {1} to the library.`, s:[[`for`,`since`],[`next`,`near`]]},
+     {q:`Bert hasn't finished making his video {0}. He's still {1} work.`, s:[[`already`,`yet`],[`at`,`under`]]}
+    ]},
+   {kind:"mc", label:"C", w:1,
+    instr:"Choose the correct form: the Past Simple or the Present Perfect Simple of the verb in brackets (A, B, C or D).",
+    items:[
+     {q:`I ___ (already / make) sure that all the windows are closed.`, o:[`have already made`,`has already made`,`already make`,`am already making`]},
+     {q:`Ricky ___ (not apologise) to me since he … (say) those horrible things.`, o:[`doesn't apologise`,`didn't apologise`,`haven't apologised`,`hasn't apologised`]},
+     {q:`Ricky … (not apologise) to me since he ___ (say) those horrible things.`, o:[`has said`,`said`,`says`,`has been saying`]},
+     {q:`___ (you / get) your exam results yesterday? How did you do?`, o:[`Have you got`,`Do you get`,`Did you get`,`Have you been getting`]},
+     {q:`My parents ___ (go) to Florida last year, but they … (not choose) where they want to go this year.`, o:[`went`,`have gone`,`have been`,`go`]},
+     {q:`My parents … (go) to Florida last year, but they ___ (not choose) where they want to go this year.`, o:[`hasn't chosen`,`didn't chose`,`don't chose`,`haven't chosen`]},
+     {q:`Julie ___ (not cook) this dish before, but she … (make) something similar for her mum's birthday last month.`, o:[`didn't cooked`,`hasn't cooked`,`haven't cooked`,`isn't cooking`]},
+     {q:`Julie … (not cook) this dish before, but she ___ (make) something similar for her mum's birthday last month.`, o:[`has made`,`have made`,`made`,`makes`]}
+    ]}
+ ]},
+ {n:4, short:"Reading", icon:"mail", title:"Reading", parts:[
+   {kind:"mc", label:"", w:2, instr:"Read the email and choose the correct option (A, B, C or D) to complete each sentence.",
+    mail:true,
+    items:[
+     {q:`Gordon arrived in Krakow ___.`, o:[`two days ago`,`a week ago`,`a month ago`,`yesterday`]},
+     {q:`Gordon is looking forward to going to ___.`, o:[`the Old Town`,`The Cloth Hall`,`Dobry's school`,`Wawel Royal Castle`]},
+     {q:`When talking to Dobry's classmates, Gordon is ___.`, o:[`very confident`,`angry`,`a bit shy`,`bored`]},
+     {q:`Gordon finds Dobry's English lessons ___.`, o:[`interesting`,`boring`,`difficult to understand`,`too easy`]},
+     {q:`Gordon would like to make some traditional Polish food for ___.`, o:[`Dobry's parents`,`his teacher`,`Dobry`,`Rob`]}
+    ]}
+ ]}
+];
+const MAIL = [
+ `Hello Rob,`,
+ `This student exchange programme is really great. It's been a week since I arrived and Dobry and his family have been fantastic. I've been having a really good time.`,
+ `Krakow is great and there are lots of things to see and do here. I've been to the Old Town and The Cloth Hall, which is the oldest shopping centre in the world. We went there two days ago. I haven't been to Wawel Royal Castle yet but I can't wait. I've also been to Dobry's school a few times. I can't understand what's happening in most lessons because they're in Polish, but his English lessons are interesting. The teacher encourages all the students to communicate with me. I'm a bit shy but it's fun.`,
+ `Dobry's family have been taking really good care of me. His parents are fantastic cooks and they've made some delicious dinners. Believe it or not, I've been helping in the kitchen and I've learnt how to make some traditional Polish food. I'll make you some when I get home, OK? That's all for now.`,
+ `See you soon,<br>Gordon`
+];
+
+/* answer key (hidden) */
+const KEY = JSON.parse(decodeURIComponent(escape(atob("W1tbNCw1LDYsMSwyLDcsM10sW1sxXSxbMV0sWzBdLFsxXSxbMF0sWzFdLFswXSxbMV1dLFsxLDUsMyw3LDIsNCw2XV0sW1sxLDUsMywyLDRdXSxbW1tbImhhdmUgYmVlbiBhdHRlbmRpbmciLCIndmUgYmVlbiBhdHRlbmRpbmciXSxbImhhdmUiLCIndmUiXSxbImxlYXJudCIsImxlYXJuZWQiXV0sW1siaGFzIiwiJ3MiXSxbImJvdWdodCJdXSxbWyJoYXMgYmVlbiB0YWtpbmciLCIncyBiZWVuIHRha2luZyJdXSxbWyJoYXZlIG5ldmVyIHZpc2l0ZWQiLCIndmUgbmV2ZXIgdmlzaXRlZCJdXSxbWyJoYXMgYmVlbiBkb2luZyIsIidzIGJlZW4gZG9pbmciXSxbImhhc24ndCB3cml0dGVuIiwiaGFzIG5vdCB3cml0dGVuIl1dXSxbWzEsMV0sWzAsMF0sWzAsMF0sWzAsMF0sWzEsMF1dLFswLDMsMSwyLDAsMywxLDJdXSxbWzEsMywyLDAsM11dXQ=="))));
+
+const ICONS = {
+  aa:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 7.5 6 12 18M4.7 14h5.6"/><path d="M20.5 18v-5.5a2.5 2.5 0 0 0-5 0M15.5 15.5c0-1.4 1.1-2.5 2.5-2.5h2.5v2.5a2.5 2.5 0 0 1-5 0Z"/></svg>`,
+  talk:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></svg>`,
+  clock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`,
+  mail:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>`
+};
+const NT = TASKS.length;
+const L = ["A","B","C","D"];
+const LET = "abcdefg";
+
+/* ================= HELPERS ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const blanks = s => esc(s).replace(/___/g, '<span class="blank"></span>');
+const round = x => Math.floor(x + 0.5 + 1e-9);
+const fmt = x => (Math.round(x*100)/100).toString().replace(".", ",");
+function toast(msg, ms){ const t=document.createElement("div"); t.className="toast"; t.textContent=msg; $("#layer").appendChild(t); setTimeout(()=>t.remove(), ms||2600); }
+const norm = s => String(s||"").toLowerCase().replace(/[’‘`´ʼ]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?,;]+$/,"")
+  .replace(/^(i|he|she|melinda|harry|eddie)(?=['\s])\s*/,"").replace(/'/g,"").replace(/\s+/g," ").trim();
+const emptyAns = p => p.items.map(it => p.kind==="pick" ? it.s.map(()=>null) : p.kind==="type" ? it.sz.map(()=> "") : null);
+function itemDone(p, a){
+  if(p.kind==="pick") return Array.isArray(a) && a.every(v => v!==null && v!==undefined);
+  if(p.kind==="type") return Array.isArray(a) && a.every(v => String(v||"").trim()!=="");
+  return a!==null && a!==undefined;
+}
+const total = i => TASKS[i].parts.reduce((s,p)=>s+p.items.length,0);
+const answered = i => TASKS[i].parts.reduce((s,p,pi)=>s+p.items.filter((_,qi)=>itemDone(p,state.answers[i][pi][qi])).length,0);
+const bankLabel = (p, v) => v===null||v===undefined ? "—" : (p.letters ? `${LET[v-1]}) ` : "") + p.bank[v-1];
+function dialogLine(n){
+  const p = TASKS[1].parts[0];
+  const ln = p.lines.find(l => l[1].includes(`[${n}]`));
+  return `${ln[0]}: ` + ln[1].replace(`[${n}]`, "___").replace(/\[\d\]/g, "…");
+}
+function pickText(it, si){
+  return it.q.replace(/\{(\d)\}/g, (m,k) => +k===si ? "___" : `(${it.s[+k].join(" / ")})`);
+}
+function typeText(it, gr){
+  return it.q.replace(/\{(\d)\}/g, (m,k) => gr.includes(+k) ? "___" : "…");
+}
+
+/* ================= COPY PROTECTION ================= */
+const isField = e => e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName);
+["copy","cut","contextmenu","dragstart"].forEach(ev => document.addEventListener(ev, e => { if(!isField(e) || ev!=="contextmenu") e.preventDefault(); }));
+document.addEventListener("selectstart", e => { if(!isField(e)) e.preventDefault(); });
+document.addEventListener("keydown", e => {
+  const k = (e.key||"").toLowerCase();
+  if((e.ctrlKey||e.metaKey) && ["c","x","a","p","s","u"].includes(k) && !isField(e)) e.preventDefault();
+});
+
+/* ================= STORAGE ================= */
+let db = null, dbOk = true;
+const dbReady = (async () => {
+  try{
+    if(window.claude && window.claude.use){
+      db = await Promise.race([window.claude.use("db"), new Promise(r => setTimeout(() => r(null), 9000))]);
+    }
+  }catch(e){ db = null; }
+  return db;
+})();
+const keyOf = email => email.trim().toLowerCase().replace(/[^a-z0-9_\-.~:@+]/g, "_").slice(0,180) || "unknown";
+function lsGet(k){ try{ const v = localStorage.getItem(LS+k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+function lsSet(k, v){ try{ localStorage.setItem(LS+k, JSON.stringify(v)); }catch(e){} }
+async function loadAttempt(k){
+  let remote = null;
+  if(db){ try{ const s = await db.doc("attempts/"+k).get(); if(s.exists) remote = s.data(); }catch(e){} }
+  const local = lsGet(k);
+  if(remote && remote.status === "finished") return remote;
+  if(local && local.status === "finished") return local;
+  return remote || local;
+}
+async function saveAttempt(remoteToo){
+  const k = state.key; const data = JSON.parse(JSON.stringify(state)); data.updatedAt = new Date().toISOString();
+  lsSet(k, data);
+  if(remoteToo && db && dbOk){
+    try{ await db.doc("attempts/"+k).set(data); }
+    catch(e){ if(e && (e.code==="invalid_argument"||e.code==="revoked"||e.code==="not_granted")) dbOk = false; }
+  }
+}
+
+/* ================= STATE ================= */
+let state = null;
+function freshState(first, last, email){
+  return { first, last, email:email.trim().toLowerCase(), key:keyOf(email), status:"started", step:0,
+    startedAt:new Date().toISOString(), answers:TASKS.map(t => t.parts.map(emptyAns)) };
+}
+const validState = s => s && Array.isArray(s.answers) && s.answers.length===NT && s.answers.every((a,i)=>Array.isArray(a) && a.length===TASKS[i].parts.length);
+
+/* ================= STAMPS ================= */
+function renderStamps(cur, finished){
+  $("#stamps").innerHTML = TASKS.map((t,i) => {
+    const done = finished || i < cur; const c = !finished && i === cur;
+    return `<div class="stamp ${done?"done":""} ${c?"cur":""}" title="Task ${t.n}: ${t.short}">${ICONS[t.icon]}<small>${t.short}</small></div>`;
+  }).join("");
+}
+
+/* ================= WELCOME ================= */
+function renderWelcome(){
+  renderStamps(-1, false);
+  $("#main").innerHTML = `
+  <section class="card hero fade">
+    <span class="tag">8 клас · Full Blast Plus · Module 3</span>
+    <h1>Test: <span class="hl">Module 3</span></h1>
+    <p class="lead">Вітаю! Ця діагностувальна робота покаже, як ви знаєте лексику модуля, вміете підібрати фразу в діалозі, розрізняєте Present Perfect Simple, Present Perfect Progressive і Past Simple та розумієте текст англійською. Читайте уважно і не поспішайте.</p>
+    <div class="stickers">${["martial arts","packed lunch","Count me in!","out of the ordinary","have been doing","since / for","already / yet","ago"].map(s=>`<span class="sticker">${s}</span>`).join("")}</div>
+  </section>
+  <div class="grid2">
+    <section class="card rules">
+      <h2>Як проходить тест</h2>
+      <ul>
+        <li><i>1</i><span>Зареєструйтеся: ім'я, прізвище та електронна пошта.</span></li>
+        <li><i>2</i><span>З однієї пошти тест можна пройти <b>лише один раз</b>.</span></li>
+        <li><i>3</i><span>4 завдання, кожне на окремій сторінці. Між завданнями можна повертатися, поки не натиснете «Завершити тест».</span></li>
+        <li><i>4</i><span>Кожне завдання оцінюється до <b>11 балів</b>. Підсумкова оцінка — середнє за 4 завдання.</span></li>
+        <li><i>5</i><span>Наприкінці збережіть <b>PDF</b> з відповідями і прикріпіть його до завдання в Google Classroom.</span></li>
+        <li><i>6</i><span>Якщо PDF не зберігся, відкрийте тест знову на тому самому пристрої і введіть ту саму пошту: ви побачите свій результат і збережете PDF ще раз.</span></li>
+      </ul>
+      <div class="plan">
+        <div><b>1. Vocabulary</b>3 частини · 22 питання</div>
+        <div><b>2. Communication</b>діалог · 5 пропусків</div>
+        <div><b>3. Grammar</b>3 частини · 18 речень</div>
+        <div><b>4. Reading</b>лист · 5 питань</div>
+      </div>
+    </section>
+    <form class="card reg" id="reg" novalidate>
+      <h2>Реєстрація</h2>
+      <div class="field"><label for="fn">Ім'я</label><input id="fn" autocomplete="given-name" required></div>
+      <div class="field"><label for="ln">Прізвище</label><input id="ln" autocomplete="family-name" required></div>
+      <div class="field"><label for="em">Електронна пошта</label><input id="em" type="email" inputmode="email" autocomplete="email" required></div>
+      <p class="err" id="regerr"></p>
+      <button class="btn primary" id="startbtn" type="submit">Почати тест</button>
+      <p class="note">Уже проходили тест? Введіть ту саму пошту, щоб побачити результат.</p>
+    </form>
+  </div>`;
+  $("#reg").addEventListener("submit", onStart);
+}
+async function onStart(e){
+  e.preventDefault();
+  const fn = $("#fn").value.trim(), ln = $("#ln").value.trim(), em = $("#em").value.trim();
+  const err = $("#regerr");
+  if(!fn || !ln){ err.textContent = "Введіть ім'я та прізвище."; return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ err.textContent = "Перевірте адресу пошти: у ній має бути @ і домен, наприклад name@gmail.com."; return; }
+  err.textContent = "";
+  const b = $("#startbtn"); b.disabled = true; b.innerHTML = `<span class="spin"></span> Перевіряємо пошту…`;
+  await dbReady;
+  const k = keyOf(em);
+  const prev = await loadAttempt(k);
+  if(prev && prev.status === "finished" && validState(prev)){ state = prev; renderResult(true); return; }
+  if(prev && prev.status === "started" && validState(prev)){
+    state = prev; toast("Продовжуємо з місця, де ви зупинилися"); goTask(prev.step || 0); return;
+  }
+  state = freshState(fn, ln, em);
+  await saveAttempt(true);
+  goTask(0);
+}
+
+/* ================= TASKS ================= */
+function goTask(i){ state.step = i; renderTask(i); window.scrollTo(0,0); }
+function headCard(t){
+  const n = t.parts.reduce((s,p)=>s+p.items.length,0);
+  return `<section class="card thead fade">
+    <span class="eyebrow">Task ${t.n} of ${NT}</span>
+    <h2>${esc(t.title)}</h2>
+    ${t.parts.length===1 ? `<p>${esc(t.parts[0].instr)}</p>` : `<p>${t.parts.length} частини: ${t.parts.map(p=>p.label).join(", ")}.</p>`}
+    <div class="meta"><span class="chip">${n} питань</span><span class="chip">до 11 балів</span><span class="chip">${esc(state.first)} ${esc(state.last)}</span></div>
+  </section>`;
+}
+function bankSelect(i, pi, qi, extraCls){
+  return `<select class="sl ${extraCls||""}" data-p="${pi}" data-gap="${qi}" aria-label="Gap ${qi+1}"></select>`;
+}
+function partHtml(i, pi){
+  const t = TASKS[i], p = t.parts[pi], A = state.answers[i][pi];
+  let h = "";
+  if(t.parts.length > 1) h += `<div class="part"><b>${p.label}</b><p>${esc(p.instr)}</p></div>`;
+  if(p.kind === "bank" || p.kind === "dialog"){
+    h += `<section class="card bank"><h3>${esc(p.bankTitle)}</h3><ol data-blist="${pi}">${p.bank.map((w,wi)=>`<li data-w="${wi+1}">${p.letters?`<b>${LET[wi]}</b>`:""}${esc(w)}</li>`).join("")}</ol></section>`;
+  }
+  if(p.kind === "dialog"){
+    h += `<section class="card dlg">${p.lines.map(l => `<div class="ln"><b>${esc(l[0])}</b><p>${esc(l[1]).replace(/\[(\d)\]/g, (m,n)=>`<span class="gn">${n}</span>${bankSelect(i,pi,n-1)}`)}</p></div>`).join("")}</section>`;
+    return h;
+  }
+  if(p.kind === "mc" && p.mail){
+    h += `<section class="card mail"><div class="tb"><i></i><i></i><i></i><span>From: Gordon · To: Rob</span></div><div class="body">${MAIL.map(x=>`<p>${esc(x).replace(/&lt;br&gt;/g,"<br>")}</p>`).join("")}</div></section>`;
+  }
+  if(p.kind === "type") h += `<p class="hint">${esc(p.hint)}</p>`;
+  h += `<div class="qs">` + p.items.map((it,qi) => {
+    const a = A[qi]; const done = itemDone(p, a);
+    let inner = "";
+    if(p.kind === "bank" && p.match){
+      inner = `<div class="mrow"><span>${esc(it.q)}</span><span class="plus">+</span>${bankSelect(i,pi,qi)}</div>`;
+    } else if(p.kind === "bank"){
+      inner = `<p class="qt">${blanks(it.q)}</p><div class="pick"><span>Your answer:</span>${bankSelect(i,pi,qi)}</div>`;
+    } else if(p.kind === "pick"){
+      inner = `<p class="qt only">${esc(it.q).replace(/\{(\d)\}/g, (m,k) => { const si=+k, v=a[si];
+        return `<span class="slot ${v!==null?"set":""}" data-slot="${si}">${it.s[si].map((w,wi)=>`${wi?"<i>/</i>":""}<button type="button" class="${v===wi?"sel":""}" aria-pressed="${v===wi}" data-pk="${wi}">${esc(w)}</button>`).join("")}</span>`; })}</p>`;
+    } else if(p.kind === "type"){
+      inner = `<p class="qt only">${esc(it.q).replace(/\{(\d)\}/g, (m,k) => { const v = a[+k]||"";
+        return `<input class="tin ${it.sz[+k]?"short":""} ${v.trim()?"filled":""}" data-in="${k}" value="${esc(v)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Answer ${qi+1}">`; })}</p>`;
+    } else {
+      inner = `<p class="qt">${blanks(it.q)}</p><div class="opts" role="radiogroup" aria-label="Question ${qi+1}">${it.o.map((o,oi)=>`<button type="button" class="opt ${a===oi?"sel":""}" role="radio" aria-checked="${a===oi}" data-opt="${oi}"><span class="l">${L[oi]}</span><span>${esc(o)}</span></button>`).join("")}</div>`;
+    }
+    return `<article class="card q ${done?"answered":""}" data-p="${pi}" data-q="${qi}"><div class="qn">${qi+1}</div><div>${inner}</div></article>`;
+  }).join("") + `</div>`;
+  return h;
+}
+function renderTask(i){
+  const t = TASKS[i]; renderStamps(i, false);
+  const last = i === NT-1;
+  $("#main").innerHTML = headCard(t) + t.parts.map((_,pi)=>partHtml(i,pi)).join("") + `
+    <div class="bar"><div class="prog"><span id="pc"></span><div class="track"><i id="pt"></i></div></div>
+    <div class="btns">${i>0?`<button class="btn ghost" id="back" type="button">← Назад</button>`:""}
+    <button class="btn ${last?"sun":"primary"}" id="next" type="button">${last?"Завершити тест":"Далі →"}</button></div></div>`;
+  t.parts.forEach((p,pi) => { if(p.bank) refreshSelects(i, pi); });
+  updateBar();
+  $("#main").onclick = e => onTaskClick(e, i);
+  $("#main").onchange = e => {
+    const s = e.target.closest("select[data-gap]"); if(!s) return;
+    const pi = +s.dataset.p, qi = +s.dataset.gap;
+    state.answers[i][pi][qi] = s.value ? +s.value : null;
+    const card = s.closest(".q"); if(card) card.classList.toggle("answered", state.answers[i][pi][qi] !== null);
+    refreshSelects(i, pi); updateBar(); saveAttempt(false);
+  };
+  let tmr = null;
+  $("#main").oninput = e => {
+    const inp = e.target.closest("input[data-in]"); if(!inp) return;
+    const card = inp.closest(".q"); const pi = +card.dataset.p, qi = +card.dataset.q, k = +inp.dataset.in;
+    state.answers[i][pi][qi][k] = inp.value.slice(0,60);
+    inp.classList.toggle("filled", inp.value.trim()!=="");
+    card.classList.toggle("answered", itemDone(TASKS[i].parts[pi], state.answers[i][pi][qi]));
+    updateBar(); clearTimeout(tmr); tmr = setTimeout(()=>saveAttempt(false), 400);
+  };
+  const bk = $("#back"); if(bk) bk.onclick = () => { saveAttempt(true); goTask(i-1); };
+  $("#next").onclick = () => {
+    const left = total(i) - answered(i);
+    if(left > 0){ toast(`Дайте відповідь на всі питання: залишилось ${left}`); return; }
+    if(last) confirmFinish(); else { saveAttempt(true); goTask(i+1); }
+  };
+}
+function onTaskClick(e, i){
+  const ob = e.target.closest("[data-opt]");
+  if(ob){
+    const card = ob.closest("[data-q]"); const pi = +card.dataset.p, qi = +card.dataset.q; const v = +ob.dataset.opt;
+    state.answers[i][pi][qi] = v; card.classList.add("answered");
+    card.querySelectorAll("[data-opt]").forEach(b => { const on = +b.dataset.opt === v; b.classList.toggle("sel", on); b.setAttribute("aria-checked", on); });
+    updateBar(); saveAttempt(false); return;
+  }
+  const pb = e.target.closest("[data-pk]");
+  if(pb){
+    const card = pb.closest("[data-q]"); const pi = +card.dataset.p, qi = +card.dataset.q;
+    const slot = pb.closest("[data-slot]"); const si = +slot.dataset.slot; const v = +pb.dataset.pk;
+    state.answers[i][pi][qi][si] = v; slot.classList.add("set");
+    slot.querySelectorAll("[data-pk]").forEach(b => { const on = +b.dataset.pk === v; b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on); });
+    card.classList.toggle("answered", itemDone(TASKS[i].parts[pi], state.answers[i][pi][qi]));
+    updateBar(); saveAttempt(false);
+  }
+}
+function refreshSelects(i, pi){
+  const p = TASKS[i].parts[pi]; const used = state.answers[i][pi];
+  document.querySelectorAll(`select[data-p="${pi}"][data-gap]`).forEach(s => {
+    const gi = +s.dataset.gap; const cur = used[gi];
+    s.innerHTML = `<option value="">${p.kind==="dialog"?`— (${gi+1}) —`:"— choose —"}</option>` + p.bank.map((w,wi) => {
+      const n = wi+1; const taken = used.some((u,j) => u === n && j !== gi);
+      return `<option value="${n}" ${cur===n?"selected":""} ${taken?"disabled":""}>${p.letters?LET[wi]+". ":""}${esc(w)}${taken?" ✓":""}</option>`;
+    }).join("");
+    s.classList.toggle("set", cur !== null && cur !== undefined);
+  });
+  const bl = document.querySelector(`[data-blist="${pi}"]`);
+  if(bl) bl.querySelectorAll("li").forEach(li => li.classList.toggle("used", used.includes(+li.dataset.w)));
+}
+function updateBar(){
+  const i = state.step, a = answered(i), n = total(i);
+  $("#pc").textContent = `Відповіли ${a} з ${n}`;
+  $("#pt").style.width = (a/n*100) + "%";
+  $("#next").style.opacity = a < n ? ".55" : "1";
+}
+function confirmFinish(){
+  const m = document.createElement("div"); m.className = "modal";
+  m.innerHTML = `<div class="card fade" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">Завершити тест?</h3>
+    <p>Після цього змінити відповіді вже не можна. Перевірте все ще раз, якщо сумніваєтеся.</p>
+    <div class="btns"><button class="btn ghost" type="button" data-x>Перевірити ще</button><button class="btn sun" type="button" data-ok>Так, завершити</button></div></div>`;
+  $("#layer").appendChild(m);
+  m.querySelector("[data-x]").onclick = () => m.remove();
+  m.querySelector("[data-ok]").onclick = async (ev) => { ev.target.disabled = true; ev.target.innerHTML = `<span class="spin"></span> Рахуємо…`; await finish(); m.remove(); };
+  m.querySelector("[data-ok]").focus();
+}
+
+/* ================= SCORING ================= */
+function units(i){
+  const out = [];
+  TASKS[i].parts.forEach((p,pi) => {
+    const A = state.answers[i][pi], K = KEY[i][pi];
+    p.items.forEach((it,qi) => {
+      const a = A[qi], c = K[qi];
+      if(p.kind === "pick"){
+        it.s.forEach((opts,si) => { const g = a ? a[si] : null;
+          out.push({pi, label:pickText(it,si), given:g===null||g===undefined?"—":opts[g], right:opts[c[si]], ok:g===c[si], w:p.w}); });
+      } else if(p.kind === "type"){
+        it.groups.forEach(gr => {
+          const vals = gr.map(k => String((a||[])[k]||"").trim());
+          const ok = gr.every(k => c[k].map(norm).includes(norm((a||[])[k])));
+          out.push({pi, label:typeText(it,gr), given:vals.some(v=>v)?vals.join(" … "):"—", right:gr.map(k=>c[k][0]).join(" … "), ok, w:p.w});
+        });
+      } else if(p.kind === "mc"){
+        out.push({pi, label:it.q, given:a===null||a===undefined?"—":`${L[a]}) ${it.o[a]}`, right:`${L[c]}) ${it.o[c]}`, ok:a===c, w:p.w});
+      } else {
+        const lab = p.kind==="dialog" ? `(${qi+1}) ${dialogLine(qi+1)}` : p.match ? `${it.q} + ___` : it.q;
+        out.push({pi, label:lab, given:bankLabel(p,a), right:bankLabel(p,c), ok:a===c, w:p.w});
+      }
+    });
+  });
+  return out;
+}
+function computeScores(){
+  const per = TASKS.map((t,i) => { const u = units(i);
+    const pts = u.reduce((s,x)=>s+(x.ok?x.w:0),0), max = u.reduce((s,x)=>s+x.w,0);
+    return {pts, max, score:round(pts*11/max)}; });
+  const avg = per.reduce((s,p) => s + p.score, 0) / per.length;
+  return {per, avg, grade:round(avg)};
+}
+async function finish(){
+  const r = computeScores();
+  state.status = "finished"; state.finishedAt = new Date().toISOString();
+  state.scores = r.per; state.avg = r.avg; state.grade = r.grade;
+  await saveAttempt(true);
+  renderResult(false);
+}
+
+/* ================= RESULTS ================= */
+function answerRows(cls){
+  return TASKS.map((t,i) => {
+    const u = units(i); let lastPi = -1; let n = 0;
+    const rows = u.map(x => {
+      let head = "";
+      if(t.parts.length > 1 && x.pi !== lastPi){ head = `<div class="${cls}" style="display:block;font-weight:700">${t.parts[x.pi].label}. ${esc(t.parts[x.pi].instr)}</div>`; lastPi = x.pi; n = 0; }
+      n++;
+      return head + `<div class="${cls} ${x.ok?"ok":"no"}"><span class="mk">${x.ok?"✓":"✗"}</span><p>${n}. ${esc(x.label)}<span class="a">Відповідь: <b class="${x.ok?"g":"r"}">${esc(x.given)}</b>${x.ok?"":` · Правильно: <b class="g">${esc(x.right)}</b>`}</span></p></div>`;
+    }).join("");
+    const s = state.scores[i];
+    return {title:`Task ${t.n}. ${t.title} — ${s.score}/11 (${fmt(s.pts)} з ${s.max} балів)`, rows};
+  });
+}
+function formula(){ return `Середнє: (${state.scores.map(s=>s.score).join(" + ")}) / ${NT} = ${fmt(state.avg)} → ${state.grade}`; }
+function renderResult(returning){
+  renderStamps(NT, true);
+  const g = state.grade;
+  const msg = g >= 10 ? "Чудовий результат!" : g >= 7 ? "Гарна робота!" : g >= 4 ? "Непогано, є над чим попрацювати." : "Варто повторити модуль.";
+  $("#main").innerHTML = `
+  ${returning ? `<div class="banner fade">Ви вже проходили цей тест з пошти ${esc(state.email)}. Повторна спроба неможлива, але ви можете ще раз зберегти PDF.</div>` : ""}
+  <section class="card res-hero fade">
+    <div><span class="eyebrow">Результат</span><h2>${msg} ${esc(state.first)}, ваша оцінка:</h2>
+    <p>${esc(state.first)} ${esc(state.last)} · ${esc(state.email)}</p><p class="formula">${formula()}</p></div>
+    <div class="disc"><div><b>${g}</b><span>з 11</span></div></div>
+  </section>
+  <div class="tiles">${TASKS.map((t,i)=>`<div class="card tile"><small>Task ${t.n} · ${t.short}</small><b>${state.scores[i].score}<em> / 11</em></b><span>${fmt(state.scores[i].pts)} з ${state.scores[i].max} балів</span></div>`).join("")}</div>
+  <section class="card save">
+    <div><h3>Збережіть PDF для Google Classroom</h3><p>У файлі будуть ваше ім'я, оцінки та всі відповіді. Прикріпіть його до завдання в Classroom.</p></div>
+    <button class="btn primary" id="pdfbtn" type="button">Зберегти PDF</button>
+  </section>
+  <section class="card ans"><h3>Ваші відповіді</h3>${answerRows("row").map(b=>`<h4>${esc(b.title)}</h4>${b.rows}`).join("")}</section>`;
+  $("#main").onclick = null; $("#main").onchange = null; $("#main").oninput = null;
+  $("#pdfbtn").onclick = makePdf;
+  window.scrollTo(0,0);
+}
+
+/* ================= PDF ================= */
+function buildReport(){
+  const rep = $("#report"); rep.innerHTML = "";
+  const when = new Date(state.finishedAt || Date.now()).toLocaleString("uk-UA");
+  const blocks = [];
+  blocks.push(`<div class="r-big"><span class="num">${state.grade}</span><span class="of">/11</span><div class="who"><b>${esc(state.first)} ${esc(state.last)}</b><span>${TEST_NAME} · 8 клас</span></div></div>`);
+  blocks.push(`<div class="r-h"><h1>${TEST_NAME}</h1><p>Full Blast Plus 8 · Діагностувальна робота</p><p><b>${esc(state.first)} ${esc(state.last)}</b> · ${esc(state.email)} · Завершено: ${esc(when)}</p></div>`);
+  blocks.push(`<table class="r-t"><tr><th>Завдання</th><th>Бали в тесті</th><th>Оцінка</th></tr>${TASKS.map((t,i)=>`<tr><td>Task ${t.n}. ${esc(t.title)}</td><td>${fmt(state.scores[i].pts)} з ${state.scores[i].max}</td><td><b>${state.scores[i].score} / 11</b></td></tr>`).join("")}<tr><th colspan="2">${formula()}</th><th>${state.grade} / 11</th></tr></table>`);
+  answerRows("r-row").forEach(b => {
+    blocks.push(`<div class="r-sec">${esc(b.title)}</div>`);
+    const tmp = document.createElement("div"); tmp.innerHTML = b.rows;
+    [...tmp.children].forEach(c => blocks.push(c.outerHTML));
+  });
+  const pages = []; let pc = null;
+  const newPage = () => { const pg = document.createElement("div"); pg.className = "pg";
+    pg.innerHTML = `<div class="pc"></div><div class="pf"><span>${esc(state.first)} ${esc(state.last)} · ${TEST_NAME}</span><span class="pn"></span></div>`;
+    rep.appendChild(pg); pages.push(pg); pc = pg.querySelector(".pc"); };
+  newPage();
+  blocks.forEach(h => {
+    pc.insertAdjacentHTML("beforeend", h);
+    if(pc.scrollHeight > pc.clientHeight + 1 && pc.children.length > 1){
+      const el = pc.lastElementChild; el.remove();
+      const prev = pc.lastElementChild; let carry = null;
+      if(prev && prev.classList.contains("r-sec")){ carry = prev; prev.remove(); }
+      newPage(); if(carry) pc.appendChild(carry); pc.appendChild(el);
+    }
+  });
+  pages.forEach((p,i) => p.querySelector(".pn").textContent = `стор. ${i+1} з ${pages.length}`);
+  return pages;
+}
+async function makePdf(){
+  const b = $("#pdfbtn"); const label = b.innerHTML;
+  b.disabled = true; b.innerHTML = `<span class="spin"></span> Готуємо PDF…`;
+  try{
+    if(!window.jspdf || !window.html2canvas) throw {code:"nolib"};
+    try{ await document.fonts.ready; }catch(e){}
+    const pages = buildReport();
+    const pdf = new window.jspdf.jsPDF({unit:"mm", format:"a4", orientation:"p"});
+    for(let i=0;i<pages.length;i++){
+      const c = await window.html2canvas(pages[i], {scale:2, backgroundColor:"#ffffff", logging:false});
+      if(i) pdf.addPage();
+      pdf.addImage(c.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, 210, 297);
+    }
+    $("#report").innerHTML = "";
+    const safe = s => s.replace(/[\\/:*?"<>|]+/g, "").trim();
+    const filename = `Module3_Test_${safe(state.last)}_${safe(state.first)}.pdf`;
+    let dl = null;
+    try{ dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null; }catch(e){ dl = null; }
+    if(dl) await dl.save({filename, data:pdf.output("blob")});
+    else pdf.save(filename);   /* звичайний сайт (наприклад, GitHub Pages) */
+    toast("PDF збережено. Прикріпіть його в Google Classroom.", 3500);
+  }catch(e){
+    const c = e && e.code;
+    if(c === "declined") toast("Збереження скасовано. Натисніть кнопку ще раз, коли будете готові.", 3500);
+    else if(c === "rate_limited") toast("Зачекайте кілька секунд і спробуйте ще раз.", 3000);
+    else toast("Не вдалося зберегти PDF. Зробіть скріншот результату або відкрийте тест у браузері на комп'ютері.", 5000);
+  }finally{ b.disabled = false; b.innerHTML = label; }
+}
+
+renderWelcome();
+})();
+</script>
+</body>
+</html>
